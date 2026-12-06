@@ -19,7 +19,7 @@
     verbose="true"
 >
     <testsuites>
-        <testsuite name="LaraZeus\Artemis Test Suite">
+        <testsuite name="LaraZeus\Wind Test Suite">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

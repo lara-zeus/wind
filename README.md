@@ -70,7 +70,6 @@ visit the url `/admin` to manage the Letters, and `/contact-us` to access the co
 ## Quick start
 
 [![starter-kit](https://larazeus.com/images/starter-kit-mini.webp?v=2)](https://github.com/lara-zeus/zeus)
-[![artemis](https://larazeus.com/images/artemis-mini.webp?v=2)](https://github.com/lara-zeus/artemis)
 
 ## Changelog
 
