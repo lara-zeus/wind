@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://larazeus.com"><img src="https://larazeus.com/images/lara-zeus-wind.webp" /></a>
+<a href="https://larazeus.com"><img src="https://larazeus.com/images/lara-zeus-wind.webp?v=1" /></a>
 </p>
 
 <p align="center">
