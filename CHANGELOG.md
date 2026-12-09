@@ -2,6 +2,15 @@
 
 All notable changes to `wind` will be documented in this file
 
+## 5.1.1 - 2026-12-09
+
+### What's Changed
+
+* Bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/132
+* chore: remove artemis mentions and update dependencies by @atmonshi in https://github.com/lara-zeus/wind/pull/133
+
+**Full Changelog**: https://github.com/lara-zeus/wind/compare/5.1.0...5.1.1
+
 ## 5.0.1 - 2026-05-08
 
 ### What's Changed
