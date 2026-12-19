@@ -2,6 +2,10 @@
 
 All notable changes to `wind` will be documented in this file
 
+## 5.2.1 - 2026-12-19
+
+Remove **PHPSTAN_RUNNING** check from web routes and read route config directly.
+
 ## 5.2.0 - 2026-12-19
 
 ### What's Changed
@@ -29,6 +33,7 @@ If you want to customize Wind via the config file:
 
 ```bash
 php artisan vendor:publish --tag=zeus-wind-config
+
 
 ```
 - `->windModels([...])` is now deprecated in favor of `->models([...])` (still supported).
