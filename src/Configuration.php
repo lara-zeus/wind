@@ -3,46 +3,35 @@
 namespace LaraZeus\Wind;
 
 use Closure;
-use LaraZeus\Wind\Models\Department;
-use LaraZeus\Wind\Models\Letter;
 
 trait Configuration
 {
     /**
      * set the default path for the contact form homepage.
      */
-    protected Closure | string $windPrefix = 'wind';
+    protected Closure | string | null $windPrefix = null;
 
     /**
      * the middleware you want to apply on the contact routes
      */
-    protected array $windMiddleware = ['web'];
+    protected ?array $windMiddleware = null;
 
     /**
      * you can set a default department to receive all messages, if the user didn't chose one.
      */
-    protected Closure | int $defaultDepartmentId = 1;
+    protected Closure | int | null $defaultDepartmentId = null;
 
     /**
      * set the default status that all messages will have when received.
      */
-    protected string $defaultStatus = 'NEW';
+    protected ?string $defaultStatus = null;
 
     protected bool $hasDepartmentResource = true;
 
     /**
-     * you can overwrite any model and use your own
+     * @deprecated Use models() instead.
      */
-    protected array $windModels = [
-        'Department' => Department::class,
-        'Letter' => Letter::class,
-    ];
-
-    protected Closure | string $uploadDisk = 'public';
-
-    protected Closure | string $uploadDirectory = 'logos';
-
-    protected Closure | string $navigationGroupLabel = 'Wind';
+    protected array $windModels = [];
 
     public function windPrefix(Closure | string $prefix): static
     {
@@ -53,7 +42,11 @@ trait Configuration
 
     public function getWindPrefix(): Closure | string
     {
-        return $this->evaluate($this->windPrefix);
+        if ($this->windPrefix !== null) {
+            return $this->evaluate($this->windPrefix);
+        }
+
+        return config('zeus-wind.prefix', 'wind');
     }
 
     public function windMiddleware(array $middleware): static
@@ -65,7 +58,7 @@ trait Configuration
 
     public function getMiddleware(): array
     {
-        return $this->windMiddleware;
+        return $this->windMiddleware ?? config('zeus-wind.middleware', ['web']);
     }
 
     public function defaultStatus(string $status): static
@@ -77,19 +70,23 @@ trait Configuration
 
     public function getDefaultStatus(): string
     {
-        return $this->defaultStatus;
+        return $this->defaultStatus ?? config('zeus-wind.defaultStatus', 'NEW');
     }
 
-    public function defaultDepartmentId(Closure | int $defaultDepartment): static
+    public function defaultDepartmentId(Closure | int | null $defaultDepartment): static
     {
         $this->defaultDepartmentId = $defaultDepartment;
 
         return $this;
     }
 
-    public function getDefaultDepartmentId(): Closure | int
+    public function getDefaultDepartmentId(): Closure | int | null
     {
-        return $this->evaluate($this->defaultDepartmentId);
+        if ($this->defaultDepartmentId !== null) {
+            return $this->evaluate($this->defaultDepartmentId);
+        }
+
+        return config('zeus-wind.defaultDepartmentId', 1);
     }
 
     public function departmentResource(bool $condition = true): static
@@ -104,42 +101,9 @@ trait Configuration
         return $this->hasDepartmentResource;
     }
 
-    public function uploadDisk(Closure | string $disk): static
-    {
-        $this->uploadDisk = $disk;
-
-        return $this;
-    }
-
-    public function getUploadDisk(): Closure | string
-    {
-        return $this->evaluate($this->uploadDisk);
-    }
-
-    public function uploadDirectory(Closure | string $dir): static
-    {
-        $this->uploadDirectory = $dir;
-
-        return $this;
-    }
-
-    public function getUploadDirectory(): Closure | string
-    {
-        return $this->evaluate($this->uploadDirectory);
-    }
-
-    public function navigationGroupLabel(Closure | string $lable): static
-    {
-        $this->navigationGroupLabel = $lable;
-
-        return $this;
-    }
-
-    public function getNavigationGroupLabel(): Closure | string
-    {
-        return $this->evaluate($this->navigationGroupLabel);
-    }
-
+    /**
+     * @deprecated Use models() instead.
+     */
     public function windModels(array $models): static
     {
         $this->windModels = $models;
@@ -147,16 +111,13 @@ trait Configuration
         return $this;
     }
 
+    /**
+     * @deprecated Use getModels() instead.
+     */
     public function getWindModels(): array
     {
-        return $this->windModels;
-    }
-
-    public static function getModel(string $model): string
-    {
-        return array_merge(
-            (new static)->windModels,
-            (new static)::get()->getWindModels()
-        )[$model];
+        return $this->windModels !== []
+            ? $this->windModels
+            : config('zeus-wind.models', []);
     }
 }

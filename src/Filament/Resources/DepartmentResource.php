@@ -33,6 +33,7 @@ use LaraZeus\Wind\Filament\Resources\DepartmentResource\Pages\CreateDepartment;
 use LaraZeus\Wind\Filament\Resources\DepartmentResource\Pages\EditDepartment;
 use LaraZeus\Wind\Filament\Resources\DepartmentResource\Pages\ListDepartments;
 use LaraZeus\Wind\WindPlugin;
+use UnitEnum;
 
 class DepartmentResource extends Resource
 {
@@ -47,6 +48,10 @@ class DepartmentResource extends Resource
 
     public static function getNavigationBadge(): ?string
     {
+        if (! WindPlugin::getNavigationBadgesVisibility(static::class)) {
+            return null;
+        }
+
         return (string) static::getModel()::count();
     }
 
@@ -190,7 +195,7 @@ class DepartmentResource extends Resource
         return __('zeus-wind::wind.departments');
     }
 
-    public static function getNavigationGroup(): ?string
+    public static function getNavigationGroup(): string | UnitEnum | null
     {
         return WindPlugin::get()->getNavigationGroupLabel();
     }

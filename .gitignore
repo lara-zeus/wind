@@ -18,3 +18,4 @@ yarn-error.log
 /.vscode
 /pkg
 .DS_Store
+/.phpunit.cache
