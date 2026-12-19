@@ -2,6 +2,38 @@
 
 All notable changes to `wind` will be documented in this file
 
+## 5.2.0 - 2026-12-19
+
+### What's Changed
+
+#### Features
+
+- **Configuration file (`config/zeus-wind.php`)**: Added standard config support (`domain`, `headless`, `prefix`, `middleware`, `models`, `defaultDepartmentId`, `defaultStatus`) so routes can be cached and configured outside the Filament panel.
+- **Filament Plugin Tools alignment**: `WindPlugin` now supports `HasModels` (`->models([...])`), `HasUploads`, `HasNavigationGroupLabel`, `HasRouteNamePrefix`, `CanHideResources` (`->hideResources([...])`), `CanDisableBadges` (`->disableBadges()`), `CanGloballySearch`, and `CanStickyActions`.
+- **Install command**: Added `php artisan wind:install` to publish config, migrations, and Zeus assets.
+
+#### Bug Fixes
+
+- Fixed `Department::letters()` relationship pointing to the `Department` model instead of the `Letter` model.
+- Fixed PHPStan type issues across models and resource pages.
+
+#### Breaking Changes
+
+**None.** All existing `WindPlugin` fluent methods (`->windPrefix()`, `->windMiddleware()`, `->windModels()`, `->defaultDepartmentId()`, `->defaultStatus()`, `->departmentResource()`, `->uploadDisk()`, `->uploadDirectory()`) continue to work as before and override `config/zeus-wind.php` when set on the panel.
+
+#### Upgrade Guide (Optional)
+
+No changes are required for existing installations.
+
+If you want to customize Wind via the config file:
+
+```bash
+php artisan vendor:publish --tag=zeus-wind-config
+
+```
+- `->windModels([...])` is now deprecated in favor of `->models([...])` (still supported).
+- `uploadDisk` and `uploadDirectory` remain configured on `WindPlugin` (`->uploadDisk()`, `->uploadDirectory()`).
+
 ## 5.1.1 - 2026-12-09
 
 ### What's Changed
