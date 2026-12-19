@@ -3,6 +3,7 @@
 namespace LaraZeus\Wind;
 
 use LaraZeus\Core\CoreServiceProvider;
+use LaraZeus\Wind\Commands\InstallCommand;
 use LaraZeus\Wind\Commands\PublishCommand;
 use LaraZeus\Wind\Livewire\ContactsForm;
 use Livewire\Livewire;
@@ -35,10 +36,14 @@ class WindServiceProvider extends PackageServiceProvider
         $package
             ->name(static::$name)
             ->hasTranslations()
+            ->hasConfigFile()
             ->hasMigrations($this->getMigrations())
-            ->hasRoute('web')
             ->hasViews('zeus')
             ->hasCommands($this->getCommands());
+
+        if (! config('zeus-wind.headless', false)) {
+            $package->hasRoute('web');
+        }
     }
 
     /**
@@ -58,6 +63,7 @@ class WindServiceProvider extends PackageServiceProvider
     protected function getCommands(): array
     {
         return [
+            InstallCommand::class,
             PublishCommand::class,
         ];
     }

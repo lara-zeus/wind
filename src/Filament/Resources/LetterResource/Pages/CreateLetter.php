@@ -5,10 +5,8 @@ namespace LaraZeus\Wind\Filament\Resources\LetterResource\Pages;
 use Filament\Resources\Pages\CreateRecord;
 use LaraZeus\Wind\Events\NewLetterSent;
 use LaraZeus\Wind\Filament\Resources\LetterResource;
+use LaraZeus\Wind\Models\Letter;
 
-/**
- * @property mixed $record
- */
 class CreateLetter extends CreateRecord
 {
     protected static string $resource = LetterResource::class;
@@ -22,6 +20,10 @@ class CreateLetter extends CreateRecord
 
     protected function afterCreate(): void
     {
-        NewLetterSent::dispatch($this->record);
+        $record = $this->getRecord();
+
+        if ($record instanceof Letter) {
+            NewLetterSent::dispatch($record);
+        }
     }
 }

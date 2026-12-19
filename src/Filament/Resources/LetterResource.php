@@ -33,6 +33,7 @@ use LaraZeus\Wind\Filament\Resources\LetterResource\Pages\EditLetter;
 use LaraZeus\Wind\Filament\Resources\LetterResource\Pages\ListLetters;
 use LaraZeus\Wind\Models\Letter;
 use LaraZeus\Wind\WindPlugin;
+use UnitEnum;
 
 class LetterResource extends Resource
 {
@@ -47,6 +48,10 @@ class LetterResource extends Resource
 
     public static function getNavigationBadge(): ?string
     {
+        if (! WindPlugin::getNavigationBadgesVisibility(static::class)) {
+            return null;
+        }
+
         return (string) static::getModel()::where('status', WindPlugin::get()->getDefaultStatus())->count();
     }
 
@@ -286,7 +291,7 @@ class LetterResource extends Resource
         return __('zeus-wind::wind.letters');
     }
 
-    public static function getNavigationGroup(): ?string
+    public static function getNavigationGroup(): string | UnitEnum | null
     {
         return WindPlugin::get()->getNavigationGroupLabel();
     }

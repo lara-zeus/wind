@@ -15,7 +15,7 @@ use LaraZeus\Wind\WindPlugin;
 /**
  * @property string $slug
  * @property bool $is_active
- * @property string $logo
+ * @property ?string $logo
  * @property string $name
  * @property string $user_id
  * @property int $ordering
@@ -48,10 +48,13 @@ class Department extends Model
         return DepartmentFactory::new();
     }
 
-    /** @phpstan-return HasMany<Letter> */
+    /** @return HasMany<Letter, $this> */
     public function letters(): HasMany
     {
-        return $this->hasMany(WindPlugin::get()->getModel('Department'));
+        /** @var class-string<Letter> $model */
+        $model = WindPlugin::getModel('Letter');
+
+        return $this->hasMany($model);
     }
 
     public function image(): ?string

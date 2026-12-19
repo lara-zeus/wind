@@ -16,8 +16,8 @@ use LaraZeus\Wind\WindPlugin;
  * @property string $title
  * @property string $message
  * @property string $status
- * @property string $reply_message
- * @property string $reply_title
+ * @property ?string $reply_message
+ * @property ?string $reply_title
  */
 class Letter extends Model
 {
@@ -31,10 +31,13 @@ class Letter extends Model
         return LetterFactory::new();
     }
 
-    /** @return BelongsTo<Letter, Department> */
+    /** @return BelongsTo<Department, $this> */
     public function department(): BelongsTo
     {
-        return $this->belongsTo(WindPlugin::get()->getModel('Department'));
+        /** @var class-string<Department> $model */
+        $model = WindPlugin::getModel('Department');
+
+        return $this->belongsTo($model);
     }
 
     public function getReplyTitleAttribute(): string
