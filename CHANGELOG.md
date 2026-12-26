@@ -2,6 +2,17 @@
 
 All notable changes to `wind` will be documented in this file
 
+## 5.2.2 - 2026-12-26
+
+### What's Changed
+
+* chore: switch dependabot-auto-merge to pull_request trigger by @atmonshi in https://github.com/lara-zeus/wind/pull/138
+* Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/137
+* Bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/136
+* feat: add Indonesian (id) locale by @atmonshi in https://github.com/lara-zeus/wind/pull/139
+
+**Full Changelog**: https://github.com/lara-zeus/wind/compare/5.2.1...5.2.2
+
 ## 5.2.1 - 2026-12-19
 
 Remove **PHPSTAN_RUNNING** check from web routes and read route config directly.
@@ -43,7 +54,7 @@ php artisan vendor:publish --tag=zeus-wind-config
 
 ### What's Changed
 
-* Bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/132
+* Bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/132
 * chore: remove artemis mentions and update dependencies by @atmonshi in https://github.com/lara-zeus/wind/pull/133
 
 **Full Changelog**: https://github.com/lara-zeus/wind/compare/5.1.0...5.1.1
@@ -54,10 +65,10 @@ php artisan vendor:publish --tag=zeus-wind-config
 
 * chore: align docs structure and cleanup by @atmonshi in https://github.com/lara-zeus/wind/pull/119
 * Translations by @atmonshi in https://github.com/lara-zeus/wind/pull/121
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.1.0 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/120
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/118
-* Bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/117
-* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/115
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/120
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/118
+* Bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/117
+* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/115
 
 **Full Changelog**: https://github.com/lara-zeus/wind/compare/5.0.0...5.0.1
 
@@ -67,13 +78,13 @@ php artisan vendor:publish --tag=zeus-wind-config
 
 Add support for filament 5
 
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/101
-* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/102
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/104
-* Bump filament/filament from 4.1.10 to 4.3.1 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/106
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/107
-* Bump symfony/process from 7.4.0 to 7.4.5 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/108
-* Bump psy/psysh from 0.12.13 to 0.12.19 by @dependabot[bot] in https://github.com/lara-zeus/wind/pull/109
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/101
+* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/102
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/104
+* Bump filament/filament from 4.1.10 to 4.3.1 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/106
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/107
+* Bump symfony/process from 7.4.0 to 7.4.5 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/108
+* Bump psy/psysh from 0.12.13 to 0.12.19 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/109
 
 **Full Changelog**: https://github.com/lara-zeus/wind/compare/4.0.2...5.0.0
 
