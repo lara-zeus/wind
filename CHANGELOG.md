@@ -2,6 +2,15 @@
 
 All notable changes to `wind` will be documented in this file
 
+## 5.2.3 - 2026-12-28
+
+### What's Changed
+
+* Bump shivammathur/setup-php from 2.40.0 to 2.41.0 by @dependabot\[bot\] in https://github.com/lara-zeus/wind/pull/140
+* feat: add HasNavigationSort support by @atmonshi in https://github.com/lara-zeus/wind/pull/141
+
+**Full Changelog**: https://github.com/lara-zeus/wind/compare/5.2.2...5.2.3
+
 ## 5.2.2 - 2026-12-26
 
 ### What's Changed
