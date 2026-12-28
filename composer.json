@@ -24,7 +24,7 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "lara-zeus/core": "^5.0",
         "lara-zeus/filament-plugin-tools": "^3.1.2"
     },
