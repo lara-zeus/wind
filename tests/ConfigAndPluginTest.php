@@ -141,6 +141,44 @@ it('supports standard filament-plugin-tools concerns on WindPlugin', function ()
     $plugin->disableGlobalSearch([]);
 });
 
+it('supports navigationSort() with defaults, int, resource map, and closure', function () {
+    $plugin = WindPlugin::get();
+
+    // Defaults preserved
+    expect(DepartmentResource::getNavigationSort())->toBe(1)
+        ->and(LetterResource::getNavigationSort())->toBe(2);
+
+    // Single integer override
+    $plugin->navigationSort(10);
+    expect(DepartmentResource::getNavigationSort())->toBe(10)
+        ->and(LetterResource::getNavigationSort())->toBe(10);
+
+    // Per-resource map (including null and closure values)
+    $plugin->navigationSort([
+        DepartmentResource::class => 5,
+        LetterResource::class => fn (): int => 15,
+    ]);
+    expect(DepartmentResource::getNavigationSort())->toBe(5)
+        ->and(LetterResource::getNavigationSort())->toBe(15);
+
+    // Top-level closure
+    $plugin->navigationSort(fn (?string $resource): int => $resource === DepartmentResource::class ? 3 : 7);
+    expect(DepartmentResource::getNavigationSort())->toBe(3)
+        ->and(LetterResource::getNavigationSort())->toBe(7);
+
+    // Partial map falls back to default for omitted resource
+    $plugin->navigationSort([
+        DepartmentResource::class => 9,
+    ]);
+    expect(DepartmentResource::getNavigationSort())->toBe(9)
+        ->and(LetterResource::getNavigationSort())->toBe(2);
+
+    // Reset plugin state
+    $plugin->navigationSort(null);
+    expect(DepartmentResource::getNavigationSort())->toBe(1)
+        ->and(LetterResource::getNavigationSort())->toBe(2);
+});
+
 it('registers the contact route', function () {
     $route = Route::getRoutes()->getByName('contact');
 
