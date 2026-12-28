@@ -24,9 +24,9 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "lara-zeus/core": "^5.0",
-        "lara-zeus/filament-plugin-tools": "^3.0.3"
+        "lara-zeus/filament-plugin-tools": "^3.1.2"
     },
     "require-dev": {
         "phpstan/extension-installer": "^1.4",

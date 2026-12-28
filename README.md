@@ -11,7 +11,7 @@
   ·
   <a href="https://larazeus.com/docs/wind">Documentation</a>
   ·
-  <a href="https://discord.com/channels/883083792112300104/1282763077611421829">Discord</a>
+  <a href="https://discord.com/channels/883083792112300104/1282749673597173760">Discord</a>
   ·
   <a href="https://github.com/lara-zeus/wind/issues">Report Issue</a>
 </p>
@@ -153,7 +153,7 @@ composer pint
 
 - **Documentation**: [larazeus.com/docs/wind](https://larazeus.com/docs/wind)
 - **Live Demo**: [demo.larazeus.com](https://demo.larazeus.com)
-- **Discord**: [Join our Discord channel](https://discord.com/channels/883083792112300104/1282763077611421829)
+- **Discord**: [Join our Discord channel](https://discord.com/channels/883083792112300104/1282749673597173760)
 - **GitHub Issues**: [Open an issue](https://github.com/lara-zeus/wind/issues)
 - **Contact**: [larazeus.com/contact-us](https://larazeus.com/contact-us)
 

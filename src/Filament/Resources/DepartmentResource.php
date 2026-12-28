@@ -39,8 +39,6 @@ class DepartmentResource extends Resource
 {
     protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-document-duplicate';
 
-    protected static ?int $navigationSort = 1;
-
     public static function getModel(): string
     {
         return WindPlugin::get()->getModel('Department');
@@ -198,5 +196,10 @@ class DepartmentResource extends Resource
     public static function getNavigationGroup(): string | UnitEnum | null
     {
         return WindPlugin::get()->getNavigationGroupLabel();
+    }
+
+    public static function getNavigationSort(): ?int
+    {
+        return WindPlugin::get()->getNavigationSort(static::class, 1);
     }
 }

@@ -39,8 +39,6 @@ class LetterResource extends Resource
 {
     protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-inbox';
 
-    protected static ?int $navigationSort = 2;
-
     public static function getModel(): string
     {
         return WindPlugin::get()->getModel('Letter');
@@ -294,5 +292,10 @@ class LetterResource extends Resource
     public static function getNavigationGroup(): string | UnitEnum | null
     {
         return WindPlugin::get()->getNavigationGroupLabel();
+    }
+
+    public static function getNavigationSort(): ?int
+    {
+        return WindPlugin::get()->getNavigationSort(static::class, 2);
     }
 }
